@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fort–Pettah Road Inventory</title>
+<meta name="description" content="Interactive road inventory web map for Fort and Pettah, Colombo: road segments, junctions, signals, signs, crossings, bus bays and kerbside features with survey photos and junction sketches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="lib/leaflet-geoman.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <button id="btnSide" class="icon" aria-label="Show layers" title="Layers">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 2 8l10 5 10-5-10-5Zm-7.5 9L2 13.3l10 5 10-5-2.5-1.3L12 15.8 4.5 12Zm0 4L2 17.3l10 5 10-5-2.5-1.3L12 19.8 4.5 16Z" fill="currentColor"/></svg>
+  </button>
+  <h1 id="appTitle">Fort–Pettah Road Inventory</h1>
+  <div id="searchBox">
+    <input id="search" type="search" placeholder="Search IDs, names, values…" autocomplete="off" aria-label="Search features">
+    <ul id="results" hidden></ul>
+  </div>
+  <span id="mode" class="mode"></span>
+</header>
+
+<div id="banner" hidden></div>
+
+<main id="wrap">
+  <aside id="side">
+    <section class="block">
+      <label class="lab" for="basemap">Basemap</label>
+      <select id="basemap"></select>
+    </section>
+    <section class="block grow">
+      <div class="row">
+        <h2>Layers</h2>
+        <button id="btnAddLayer" class="small">+ Add layer</button>
+      </div>
+      <ul id="layerList"></ul>
+    </section>
+    <section class="block">
+      <h2>Data</h2>
+      <button id="btnPublish" class="primary wide">Download data file (publish edits)</button>
+      <div class="btns">
+        <button id="btnPhotoIndex">Photo index</button>
+        <button id="btnDeleted">Deleted features</button>
+        <button id="btnBackup">Download backup</button>
+        <button id="btnRestore">Restore backup</button>
+        <button id="btnReset" hidden>Reload published data</button>
+      </div>
+      <p id="stats" class="muted"></p>
+    </section>
+  </aside>
+
+  <div id="map" aria-label="Map"></div>
+
+  <aside id="panel" hidden aria-live="polite"></aside>
+</main>
+
+<div id="drawHint" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <menu id="dlgBtns"></menu>
+  </form>
+</dialog>
+
+<div id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</div>
+
+<input type="file" id="filePick" hidden>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/leaflet-geoman.min.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/shp.min.js"></script>
+<script src="data/inventory.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
